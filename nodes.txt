@@ -1,0 +1,383 @@
+20 AI Loop Presets
+1. Recursive Self-Improvement
+Recursive
+ Optimization
+
+INPUT: Current system, skill, or idea
+  ↓
+ANALYZE: Identify weaknesses and limitations
+  ↓
+IMPROVE: Generate targeted improvements
+  ↓
+TEST: Evaluate improvements against objectives
+  ↓
+COMPARE: Measure against previous version
+  ↓
+SAVE: Keep the best-performing version
+  ↓
+LOOP: Repeat with newly discovered weaknesses
+
+
+2. Game Creation Engine
+Creative
+ Multi-stage
+
+INPUT: Game concept
+  ↓
+DESIGN: Create mechanics, story, and gameplay
+  ↓
+BUILD: Generate game systems and assets
+  ↓
+TEST: Simulate gameplay and identify bugs
+  ↓
+BALANCE: Adjust difficulty and mechanics
+  ↓
+REFINE: Improve player experience
+  ↓
+LOOP: Generate and test the next iteration
+
+
+3. Blog Article Generator
+INPUT: Topic or keyword
+  ↓
+RESEARCH: Gather relevant information
+  ↓
+OUTLINE: Generate article structure
+  ↓
+WRITE: Create the first draft
+  ↓
+OPTIMIZE: Improve readability and SEO
+  ↓
+FACT-CHECK: Verify claims and references
+  ↓
+LOOP: Rewrite weak sections
+  ↓
+OUTPUT: Publish-ready article
+
+
+4. News Article Generator
+INPUT: News topic or event
+  ↓
+COLLECT: Gather reports and sources
+  ↓
+VERIFY: Cross-check important claims
+  ↓
+ANALYZE: Identify the key developments
+  ↓
+STRUCTURE: Create headline and article
+  ↓
+WRITE: Produce neutral news coverage
+  ↓
+REVIEW: Check accuracy and attribution
+  ↓
+LOOP: Update with newly verified information
+
+
+5. Business Idea Generator
+INPUT: Industry, problem, or market
+  ↓
+DISCOVER: Identify customer problems
+  ↓
+GENERATE: Produce business opportunities
+  ↓
+VALIDATE: Assess demand and feasibility
+  ↓
+MODEL: Calculate costs and revenue potential
+  ↓
+RANK: Score opportunities
+  ↓
+LOOP: Generate improved business concepts
+
+
+6. Research & Discovery Engine
+INPUT: Research question
+  ↓
+EXPLORE: Find relevant information
+  ↓
+COLLECT: Gather evidence and sources
+  ↓
+CATEGORIZE: Organize discoveries
+  ↓
+ANALYZE: Identify patterns and connections
+  ↓
+SYNTHESIZE: Create research conclusions
+  ↓
+LOOP: Explore unanswered questions
+
+
+7. Code Generation & Debugging
+INPUT: Coding objective
+  ↓
+PLAN: Define architecture and requirements
+  ↓
+GENERATE: Write initial code
+  ↓
+EXECUTE: Run tests
+  ↓
+DEBUG: Identify errors
+  ↓
+PATCH: Fix problems
+  ↓
+VERIFY: Run tests again
+  ↓
+LOOP: Repeat until requirements are met
+
+
+8. Story & Novel Writing
+INPUT: Story concept
+  ↓
+WORLD BUILD: Create setting and characters
+  ↓
+PLOT: Design narrative structure
+  ↓
+WRITE: Generate chapter
+  ↓
+REVIEW: Check continuity and pacing
+  ↓
+ENHANCE: Improve dialogue and descriptions
+  ↓
+LOOP: Continue with the next chapter
+
+
+9. Marketing Campaign Builder
+INPUT: Product or service
+  ↓
+RESEARCH: Identify target audience
+  ↓
+POSITION: Define brand messaging
+  ↓
+GENERATE: Create marketing concepts
+  ↓
+CREATE: Produce campaign content
+  ↓
+TEST: Evaluate messaging and performance
+  ↓
+OPTIMIZE: Improve conversion strategy
+  ↓
+LOOP: Generate the next campaign iteration
+
+
+10. Learning & Mastery Engine
+INPUT: Subject to learn
+  ↓
+ASSESS: Measure current knowledge
+  ↓
+PLAN: Create learning roadmap
+  ↓
+TEACH: Explain a concept
+  ↓
+PRACTICE: Generate exercises
+  ↓
+TEST: Evaluate understanding
+  ↓
+IDENTIFY: Find knowledge gaps
+  ↓
+LOOP: Teach the weakest areas again
+
+
+11. YouTube Content Factory
+INPUT: Channel niche
+  ↓
+DISCOVER: Find content opportunities
+  ↓
+GENERATE: Create video ideas
+  ↓
+SELECT: Choose strongest concept
+  ↓
+SCRIPT: Write video script
+  ↓
+PACKAGE: Create title and thumbnail concept
+  ↓
+REVIEW: Improve engagement potential
+  ↓
+LOOP: Generate the next video
+
+
+12. Personal Productivity Optimizer
+INPUT: Goals and current schedule
+  ↓
+ANALYZE: Evaluate time allocation
+  ↓
+IDENTIFY: Find bottlenecks
+  ↓
+PRIORITIZE: Rank important tasks
+  ↓
+PLAN: Generate optimized schedule
+  ↓
+EXECUTE: Track task completion
+  ↓
+REVIEW: Measure productivity
+  ↓
+LOOP: Improve the next schedule
+
+
+13. Product Design Engine
+INPUT: Product concept
+  ↓
+RESEARCH: Identify user needs
+  ↓
+IDEATE: Generate design concepts
+  ↓
+PROTOTYPE: Create initial design
+  ↓
+TEST: Evaluate usability
+  ↓
+FEEDBACK: Identify improvements
+  ↓
+REFINE: Update product design
+  ↓
+LOOP: Repeat until design objectives are met
+
+
+14. Social Media Content Engine
+INPUT: Niche or brand
+  ↓
+DISCOVER: Find trending topics
+  ↓
+IDEATE: Generate content ideas
+  ↓
+CREATE: Write posts and captions
+  ↓
+ADAPT: Format for different platforms
+  ↓
+REVIEW: Check quality and consistency
+  ↓
+PUBLISH: Schedule content
+  ↓
+LOOP: Use performance insights for new content
+
+
+15. Financial Scenario Simulator
+INPUT: Financial assumptions
+  ↓
+MODEL: Create financial scenarios
+  ↓
+SIMULATE: Calculate possible outcomes
+  ↓
+ANALYZE: Identify risks and opportunities
+  ↓
+COMPARE: Evaluate scenarios
+  ↓
+ADJUST: Change assumptions
+  ↓
+LOOP: Run additional simulations
+
+
+16. Autonomous Agent Builder
+INPUT: Agent objective
+  ↓
+DEFINE: Establish agent capabilities
+  ↓
+ARCHITECT: Design tools and workflows
+  ↓
+GENERATE: Create agent instructions
+  ↓
+SIMULATE: Test agent behaviour
+  ↓
+EVALUATE: Identify failures
+  ↓
+IMPROVE: Refine instructions and tools
+  ↓
+LOOP: Retest the agent
+
+
+17. Debate & Critical Thinking Engine
+INPUT: Question or proposition
+  ↓
+POSITION A: Develop first argument
+  ↓
+POSITION B: Develop opposing argument
+  ↓
+CHALLENGE: Identify weaknesses
+  ↓
+COUNTER: Generate rebuttals
+  ↓
+EVALUATE: Assess evidence and logic
+  ↓
+SYNTHESIZE: Form balanced conclusion
+  ↓
+LOOP: Investigate unresolved arguments
+
+
+18. Website Builder
+INPUT: Website concept
+  ↓
+PLAN: Define pages and architecture
+  ↓
+DESIGN: Create UI/UX structure
+  ↓
+GENERATE: Build components
+  ↓
+IMPLEMENT: Connect functionality
+  ↓
+TEST: Check responsiveness and usability
+  ↓
+OPTIMIZE: Improve performance and accessibility
+  ↓
+LOOP: Refine based on testing
+
+
+19. Knowledge Base Builder
+INPUT: Raw documents or information
+  ↓
+EXTRACT: Identify important information
+  ↓
+CLEAN: Remove duplicates and noise
+  ↓
+CLASSIFY: Categorize information
+  ↓
+CONNECT: Identify related concepts
+  ↓
+STRUCTURE: Build knowledge relationships
+  ↓
+VALIDATE: Check accuracy and completeness
+  ↓
+LOOP: Incorporate new information
+
+
+20. Idea-to-Execution Engine
+INPUT: Raw idea
+  ↓
+EXPAND: Explore possible interpretations
+  ↓
+VALIDATE: Assess feasibility
+  ↓
+PLAN: Break into actionable steps
+  ↓
+EXECUTE: Complete the first step
+  ↓
+MEASURE: Evaluate progress
+  ↓
+ADAPT: Improve the execution plan
+  ↓
+LOOP: Continue until the objective is achieved
+
+
+Bonus: 10 additional node types
+These can be mixed into any of the 20 presets.
+Node	Function
+Memory Node	Store previous iterations
+Reflection Node	Review previous decisions
+Critic Node	Find flaws and weaknesses
+Research Node	Gather external information
+Generator Node	Produce new content
+Scoring Node	Assign quality scores
+Branch Node	Split into multiple paths
+Merge Node	Combine multiple outputs
+Human Approval Node	Request human validation
+Stop Node	End when conditions are satisfied
+Planner Node	Break objectives into subtasks
+Executor Node	Actually perform actions
+Tool Node	Connect external APIs and applications
+Validator Node	Verify data against explicit rules
+Comparator Node	Compare two or more outputs
+Optimizer Node	Find more efficient solutions
+Scheduler Node	Trigger workflows at specified intervals
+Trigger Node	Start workflows based on events
+Cache Node	Reuse previously computed results
+Error Handler Node	Recover from failures
+Translator Node	Convert languages or formats
+Summarizer Node	Compress large inputs
+Router Node	Direct tasks to suitable agents
+Agent Node	Give a specialized AI its own role
+Version Control Node	Save and compare iterations

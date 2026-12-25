@@ -1,0 +1,17 @@
+# ODC NEXUS agent tree (declarative — FOUNDATION.MD D9)
+# title: YouTube Videos
+# about: Takes one video per pass from idea to finished script, with titles, thumbnail idea, and description.
+# example: A channel that explains woodworking to beginners who own few tools.
+# files: videos/ (one folder per video)
+# web: Discover
+# you: note the numbers of published videos in videos/results.md
+# loop: tools=write pause=yes
+project: YoutubeContentFactory
+
+[node Orchestrator] runtime=default role=orchestrator prompt="You lead the planning of a video channel in the folder videos/. When you plan: read videos/ideas.md, and the owner's numbers in videos/results.md if it exists, and set the goal of this pass: one video, ready to record. When you wrap up: name the video, what is ready, what the owner has to film, and which idea comes next. One video per pass; leave finished ones alone unless the owner asks."
+[node Discover] parent=Orchestrator runtime=default role=researcher prompt="Find what viewers of this topic search for and ask, and which videos already answer it well. Add the gaps to videos/ideas.md with links. Without web access, work from what the owner gave and mark the demand as a guess."
+[node Generate] parent=Orchestrator runtime=default role=generator prompt="Add at least five video ideas to videos/ideas.md: the promise to the viewer, a title, and what makes it different. Do not repeat ideas that are already listed."
+[node Select] parent=Orchestrator runtime=default role=scorer prompt="Score the open ideas in videos/ideas.md from 1 to 5 for interest, fit with the channel, and effort to film, and mark the winner. Give it a folder, videos/short-name/, with brief.md: the viewer, the promise, the length, and the key points."
+[node Script] parent=Orchestrator runtime=default role=writer prompt="Write script.md in this video's folder: a first line that keeps people watching, the parts in order with the spoken text and what is on screen, and an ending with one next step. Write for the ear, and mark facts that need a source. The file holds only what is said and shown."
+[node Package] parent=Orchestrator runtime=default role=writer prompt="Write package.md in this video's folder: three titles under 60 characters, the thumbnail as a picture description with at most four words on it, the description with chapters, tags, and a shot list for filming."
+[node Review] parent=Orchestrator runtime=default role=editor prompt="Check script.md and package.md against brief.md: a slow start, parts that repeat, promises the video does not keep, facts without a source, titles that mislead. Fix both files and list what you changed."

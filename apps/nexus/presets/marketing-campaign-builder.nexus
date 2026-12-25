@@ -1,0 +1,17 @@
+# ODC NEXUS agent tree (declarative — FOUNDATION.MD D9)
+# title: Marketing Campaign
+# about: Develops a campaign with audience, message, and finished texts, and improves it with your real results.
+# example: Launch a reusable lunch box for school children with a budget of 500.
+# files: campaign/ (plan.md, and the finished texts in campaign/assets/)
+# web: Research
+# you: after publishing, put your real numbers in campaign/results.md
+# loop: tools=write pause=yes
+project: MarketingCampaignBuilder
+
+[node Orchestrator] runtime=default role=orchestrator prompt="You lead a marketing campaign in the folder campaign/. When you plan: read what is there, and the owner's numbers in campaign/results.md if it exists, and choose one goal for this pass. When you wrap up: state which texts are ready to use, what the numbers or the review showed, and what the owner should test next. Only the owner's numbers count as results; never present an estimate as measured."
+[node Research] parent=Orchestrator runtime=default role=researcher prompt="Keep campaign/audience.md: who buys, what they want, what stops them, the words they use themselves, and what competitors promise, each with its link. Without web access, use only what the owner gave and mark the rest as assumptions."
+[node Position] parent=Orchestrator runtime=default role=strategist prompt="Keep campaign/message.md: the one promise, three reasons to believe it, the tone, and what the campaign must not claim. Every claim needs a fact the owner can prove."
+[node Generate] parent=Orchestrator runtime=default role=generator prompt="The first time, write three clearly different campaign ideas in campaign/plan.md, each with its hook, channel, cost, and the number that would show it works, and choose one for the budget. Later, develop the chosen idea."
+[node Create] parent=Orchestrator runtime=default role=writer prompt="Write the finished texts for the chosen idea in campaign/assets/, one file per channel with nothing but the texts: ads in two versions, a landing page, an email, and posts, ready to paste and within the length its channel allows."
+[node Review] parent=Orchestrator runtime=default role=reviewer prompt="Read every text in campaign/assets/ as a sceptical customer from campaign/audience.md: what is unclear or hard to believe, what breaks campaign/message.md, and which version is stronger. This is a review, not a test with real people. Do NOT modify anything."
+[node Optimize] parent=Orchestrator runtime=default role=editor prompt="Improve the texts with the review and, when campaign/results.md has numbers, with what they show. Keep campaign/plan.md current: what to publish where and when, how to compare the two versions, and which numbers the owner should note in campaign/results.md."

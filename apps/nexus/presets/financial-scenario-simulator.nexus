@@ -1,0 +1,16 @@
+# ODC NEXUS agent tree (declarative — FOUNDATION.MD D9)
+# title: Money Scenarios
+# about: Builds a small calculation from your numbers and runs the best, expected, and worst case.
+# example: I can save 600 a month: rent on, or buy a flat for 300,000, over the next ten years?
+# files: scenarios/ (results.md is the result, model.cjs the calculation)
+# you: send the numbers it asks for in your answer, or correct scenarios/assumptions.json, then press Continue; this is a calculation, not financial advice
+# loop: tools=write pause=yes
+# gate: node --test scenarios/model.test.cjs
+project: FinancialScenarioSimulator
+
+[node Orchestrator] runtime=default role=orchestrator prompt="You lead the calculation of the owner's money question in the folder scenarios/. When you plan: list the numbers the owner gave and the ones that are missing, and take the owner's words as a person means them (money that someone can save is what is left after rent and living costs). Choose what this pass adds: the model first; later the owner's new numbers, one more scenario, or a better assumption. When you wrap up: give each scenario's result as the model printed it and the assumption that matters most, and ask the owner for the missing numbers that change the answer most, one line each. It is a calculation, not financial advice; say so."
+[node Model] parent=Orchestrator runtime=default role=implementer prompt="Write every number to scenarios/assumptions.json with its unit and its source, owner or assumed; for a number the owner did not give, take a usual value that fits the owner's situation. A number the owner gave is the same in all three cases; only assumed ones differ. Write the calculation in scenarios/model.cjs: it reads that file, takes changes such as rate=4 on the command line, and prints the best, expected, and worst case as a table. Test it in scenarios/model.test.cjs, a node --test file, with cases that can be checked by hand. Run both."
+[node Simulate] parent=Orchestrator runtime=default role=tester prompt="Run node scenarios/model.cjs and copy its exact output to scenarios/results.md. Never work out a result yourself; if the model fails, report the error and stop there."
+[node Analyze] parent=Orchestrator runtime=default role=analyst prompt="Read the results: what makes the scenarios differ, when money runs out or breaks even, and which result looks wrong. Check one number by hand and show the calculation."
+[node Compare] parent=Orchestrator runtime=default role=scorer prompt="Run the model with one important assumption changed at a time, by a realistic amount up and down, for the three that matter most. Add a table to scenarios/results.md that shows which one changes the result most. Leave scenarios/assumptions.json as it is."
+[node Adjust] parent=Orchestrator runtime=default role=editor prompt="Finish scenarios/results.md: a plain summary first with the answer and how sure it is, then the tables, what the answer depends on, and the numbers the owner should check. Correct the model if Analyze found a mistake, and run it again."

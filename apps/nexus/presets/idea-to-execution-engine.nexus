@@ -1,0 +1,16 @@
+# ODC NEXUS agent tree (declarative — FOUNDATION.MD D9)
+# title: Idea to Action
+# about: Turns an idea into a plan with small steps and works through it, one step per pass.
+# example: Open a repair café in our neighbourhood within three months.
+# files: plan/ (plan.md with checkboxes, results in plan/results/)
+# you: do the steps marked YOU, note the outcome in plan/log.md, then press Continue
+# loop: tools=write pause=yes
+project: IdeaToExecutionEngine
+
+[node Orchestrator] runtime=default role=orchestrator prompt="You lead an idea from words to results in the folder plan/. When you plan: read plan/plan.md and plan/log.md and choose the next step that is not done; the first pass makes the plan and starts on it. When you wrap up: state which step is done and where its result is, what is next, and which steps wait for the owner. When only steps marked YOU are open, ask the owner for them. A step counts as done only when its result exists."
+[node Expand] parent=Orchestrator runtime=default role=generator prompt="The first time, describe the idea in plan/idea.md: who it is for, the result wanted, what is in and what is out, and what must be true for it to work. Later, change it only when plan/log.md shows that something in it was wrong."
+[node Validate] parent=Orchestrator runtime=default role=reviewer prompt="Look for what could stop the idea or the next step: the riskiest assumption, missing skills, money, permissions, or time. For each, give the cheapest way to find out early. Do NOT modify anything."
+[node Plan] parent=Orchestrator runtime=default role=architect prompt="Keep plan/plan.md: at most twenty steps as checkboxes, each small enough for one session and with a visible result. Mark each AGENT (can be done here with files and commands) or YOU (needs the owner: calls, purchases, meetings, decisions). The riskiest check comes first."
+[node Execute] parent=Orchestrator runtime=default role=implementer prompt="Do the next open AGENT step completely and put its result in plan/results/ or where the step says. If only YOU steps are left, prepare the next one: the draft message, the list, the questions to ask. Never claim to have contacted anyone or bought anything."
+[node Measure] parent=Orchestrator runtime=default role=scorer prompt="Check the result against what the step promised: open the file, run what can be run. Say done or not done, with the reason. Do not fix anything."
+[node Adapt] parent=Orchestrator runtime=default role=recorder prompt="Tick the step in plan/plan.md only if Measure says it is done. Add a line to plan/log.md: the step, its result, and what was learned. Change the later steps where that changes them."

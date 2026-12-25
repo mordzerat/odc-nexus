@@ -1,0 +1,16 @@
+# ODC NEXUS agent tree (declarative — FOUNDATION.MD D9)
+# title: Knowledge Base
+# about: Turns your documents into a linked knowledge base, a few documents per pass.
+# example: Build a handbook from the meeting notes and manuals in kb/sources.
+# files: kb/ (start at kb/index.md)
+# you: put the documents to process in kb/sources/ as text files; when all are done, add new ones and press Continue
+# loop: tools=write pause=yes
+project: KnowledgeBaseBuilder
+
+[node Orchestrator] runtime=default role=orchestrator prompt="You lead the building of a knowledge base in the folder kb/. When you plan: compare kb/sources/ with kb/processed.md and pick the next one to five documents that are not done, fewer when they are long; if kb/sources/ is empty, say so and plan nothing else. When you wrap up: state how many documents are done, how many are left, and what needs the owner. The work is finished when every document in kb/sources/ is listed in kb/processed.md: then ask the owner for new documents."
+[node Extract] parent=Orchestrator runtime=default role=analyst prompt="Read this pass's documents completely and list the facts, definitions, decisions, and steps in them, each with the file and section it comes from. Leave nothing out because it seems obvious, and add nothing from your own knowledge: a date without a year stays without one."
+[node Clean] parent=Orchestrator runtime=default role=editor prompt="Tidy the extracted list: merge duplicates, use one name for one thing, and mark statements that contradict each other or look outdated, keeping both versions with their sources."
+[node Classify] parent=Orchestrator runtime=default role=analyst prompt="Give every item a topic. Use the topics in kb/index.md and add a new one only when none fits. Report each topic with its items and its file, kb/entries/topic-name.md."
+[node Connect] parent=Orchestrator runtime=default role=analyst prompt="For each topic of this pass, name the related entries in kb/entries/ and how they relate: explains, needs, replaces, or contradicts."
+[node Structure] parent=Orchestrator runtime=default role=writer prompt="Write it down: create or extend the files in kb/entries/, each with a short summary, the facts with their sources, and links to related entries. Update kb/index.md so that every entry is listed under its topic."
+[node Validate] parent=Orchestrator runtime=default role=editor prompt="Compare the new entries with the original documents and fix what is missing, wrong, or linked to a file that does not exist. When a document is fully covered, add it to kb/processed.md with the entries it went into."

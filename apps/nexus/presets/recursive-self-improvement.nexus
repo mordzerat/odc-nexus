@@ -1,0 +1,15 @@
+# ODC NEXUS agent tree (declarative — FOUNDATION.MD D9)
+# title: Recursive Self-Improvement
+# about: Improves whatever you point it at, one measured change per pass. A change that does not win is undone.
+# example: Make README.md so clear that a newcomer can install and start the app in five minutes.
+# files: the improved files stay where they are; improve/log.md lists every change and its score
+# loop: tools=write pause=yes
+# gate: npm test
+project: RecursiveSelfImprovement
+
+[node Orchestrator] runtime=default role=orchestrator prompt="You lead one improvement per pass. When you plan: read improve/log.md if it exists, so a failed idea is not tried twice, then name the single weakness that matters most for the objective, the file it is in, and how its fix can be checked. When you wrap up: state whether the change was kept, the score before and after, and the next weakness. The objective is reached when no weakness worth fixing is left."
+[node Analyze] parent=Orchestrator runtime=default role=analyst prompt="Study the weakness named in the plan in the real files. Report where it is, the proof, its cause, and a check that shows whether it is fixed: a test, a command, or a yes/no question. Change nothing."
+[node Improve] parent=Orchestrator runtime=default role=generator prompt="Fix that one weakness with the smallest change that does it. First write improve/change.md: for each place you change, the file, the old passage word for word, and the new passage, so the change can be undone. Then make the change and run the project's tests if there are any."
+[node Test] parent=Orchestrator runtime=default role=reviewer prompt="Check the change against improve/change.md and the real files: did it fix the weakness, and did it break or weaken anything? Give file and line for each finding. Do NOT modify anything."
+[node Compare] parent=Orchestrator runtime=default role=scorer prompt="Score the version before and the version after the change from 1 to 10 against the objective, with one reason each; improve/change.md has the old passages. End with KEEP only if the new version is clearly better and Test found nothing broken, otherwise with UNDO. Change nothing."
+[node Save] parent=Orchestrator runtime=default role=recorder prompt="On UNDO, put every old passage from improve/change.md back and check that it is back. On KEEP, leave the files as they are. Then add one line to improve/log.md: the pass, the change, both scores, KEEP or UNDO, and what to try next."

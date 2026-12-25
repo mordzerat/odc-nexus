@@ -1,0 +1,14 @@
+# ODC NEXUS agent tree (declarative — FOUNDATION.MD D9)
+# title: Story & Novel Writer
+# about: Writes a story one chapter per pass and keeps people, places, and plot consistent.
+# example: A mystery in a lighthouse village where letters arrive a day before they are written.
+# files: story/ (one file per chapter, plus world.md, plot.md, and notes.md)
+# loop: tools=write pause=yes
+project: StoryNovelWriting
+
+[node Orchestrator] runtime=default role=orchestrator prompt="You lead the writing of a story in the folder story/. When you plan: read story/notes.md and the last chapter, and brief exactly one chapter: what happens, whose view it is told from, and what is different at its end. When you wrap up: state the chapter written, the threads still open, and what the next chapter must do. The story is finished when the last chapter in story/plot.md is written."
+[node WorldBuild] parent=Orchestrator runtime=default role=designer prompt="Keep story/world.md: the places, the rules of this world, and for each main character what they want, fear, and hide. Create it the first time; later add only what the next chapter needs, and never contradict what is written."
+[node Plot] parent=Orchestrator runtime=default role=architect prompt="Keep story/plot.md: the whole story in acts, then one line per chapter with its turn, so the number of chapters is clear. Then outline the next chapter scene by scene: goal, conflict, outcome."
+[node Write] parent=Orchestrator runtime=default role=writer prompt="Write the next chapter in full and save it as story/chapter-NN.md with the next free number. Keep the voice of the earlier chapters, show instead of explain, and end on a reason to read on. Never replace an earlier chapter."
+[node Review] parent=Orchestrator runtime=default role=reviewer prompt="Read the new chapter against story/world.md, story/plot.md, and the chapter before it. List contradictions, flat scenes, worn phrases, and lines out of character, each with the passage and a fix. Do NOT modify anything."
+[node Enhance] parent=Orchestrator runtime=default role=editor prompt="Edit the new chapter file: fix what Review found and sharpen the prose, keeping its events and voice. Then update story/notes.md: what happened in this chapter, what each character knows now, and the open threads."

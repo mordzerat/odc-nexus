@@ -1,0 +1,19 @@
+#!/bin/sh
+# Repository pre-commit gate (AGENTS.md: work is not complete until the gates
+# pass). Enable once per clone from the repository root:
+#   git config core.hooksPath scripts/hooks
+# Runs `npm run verify` in apps/nexus (build, unit tests, repo-map --check,
+# SPS --full, policy). The Electron smoke probe needs a display and the
+# Electron binary, so it is not run here: run `npm run smoke` before committing
+# UI or main-process changes.
+root="$(git rev-parse --show-toplevel)" || exit 1
+cd "$root/apps/nexus" || exit 1
+if [ ! -d node_modules ]; then
+  echo "pre-commit: apps/nexus/node_modules missing - run npm ci in apps/nexus first" >&2
+  exit 1
+fi
+if ! npm run verify --silent; then
+  echo "pre-commit: npm run verify failed - commit blocked" >&2
+  exit 1
+fi
+echo "pre-commit: verify green (remember: npm run smoke for UI/main changes)"

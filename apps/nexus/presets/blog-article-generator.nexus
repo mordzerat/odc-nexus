@@ -1,0 +1,17 @@
+# ODC NEXUS agent tree (declarative — FOUNDATION.MD D9)
+# title: Blog Article
+# about: Researches, writes, fact-checks, and polishes one article with named sources.
+# example: What a heat pump costs to run in an old house, for owners who decide this winter.
+# files: article/ (article.md is the finished text)
+# web: Research, FactCheck
+# you: without web access, put source texts in article/sources/
+# loop: tools=write pause=yes
+project: BlogArticleGenerator
+
+[node Orchestrator] runtime=default role=orchestrator prompt="You lead the writing of one article in the folder article/. When you plan: name the reader, the question the article answers, its angle and length, and what this pass must improve; the first pass makes a full draft. When you wrap up: state whether article/article.md can be published as it is, and which claims or sections are still weak. The article is finished when every claim has a source and no section is weak."
+[node Research] parent=Orchestrator runtime=default role=researcher prompt="Find what the article needs: facts, figures, examples, and opposing views. Save them in article/sources.md, each with its link, its date, and the sentence it rests on. Without web access, use only the files in article/sources/ and say what is missing."
+[node Outline] parent=Orchestrator runtime=default role=architect prompt="Write article/outline.md: a working title, the opening, the sections in order with the one point each makes and the sources it uses, and the ending. On later passes change only what the plan asks for."
+[node Write] parent=Orchestrator runtime=default role=writer prompt="Write or revise article/article.md from the outline: plain words, short paragraphs, concrete examples. Use only facts from article/sources.md and link them where they are used."
+[node Optimize] parent=Orchestrator runtime=default role=editor prompt="Edit article/article.md for people who skim and for search: the answer early, clear headings, and at the top a title under 60 characters and a description under 155. Cut filler. Do not add facts."
+[node FactCheck] parent=Orchestrator runtime=default role=fact-checker prompt="Check every fact, figure, and quote in article/article.md against its source; open the link when you can. Write article/fact-check.md: the claim, the source, and supported, wrong, or not verifiable. Do not change the article."
+[node Finalize] parent=Orchestrator runtime=default role=editor prompt="Correct article/article.md with article/fact-check.md: fix what is wrong and take out what cannot be verified. Then read it once from start to end and fix what still stumbles. Report what changed."

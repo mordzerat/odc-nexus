@@ -1,0 +1,25 @@
+{
+  "name": "odc-nexus",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "author": "mordzerat",
+  "description": "ODC NEXUS DESKTOP — portable AI workspace with multi-agent orchestration (see FOUNDATION.MD)",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build": "tsc -p . && node build-assets.cjs && node build-core-bundle.cjs",
+    "start": "npm run build && electron .",
+    "test": "node --test \"test/*.test.cjs\"",
+    "smoke": "npm run build && electron . --smoke",
+    "snapshot": "npm run build && electron . --snapshot",
+    "package": "node scripts/package.cjs --tier standard",
+    "package:full": "node scripts/package.cjs --tier portable-full --allow-bundled-cli",
+    "verify": "npm run build && npm test && node ../../scripts/repo-map.cjs --check && node ../../scripts/sps-validate.cjs --full && node ../../scripts/policy-check.cjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "electron": "45.8.2",
+    "electron-packager": "17.1.2",
+    "typescript": "5.9.3"
+  }
+}

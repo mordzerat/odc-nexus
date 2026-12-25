@@ -1,0 +1,35 @@
+{
+  "$comment": "Package tiers (FOUNDATION.MD D8/R2). Standard packages detect system CLIs and offer in-app download pages; the portable-full tier bundles CLIs and REQUIRES completed third-party license verification before distribution. macOS (darwin) targets are permanently out of scope (owner decision, HANDOVER §1).",
+  "tiers": {
+    "standard": {
+      "bundledCli": false,
+      "requiresLicenseReview": false,
+      "targets": [
+        {
+          "platform": "win32",
+          "arch": "x64"
+        },
+        {
+          "platform": "linux",
+          "arch": "x64"
+        }
+      ],
+      "notes": "Portable app directory, shipped as a .zip with SHA256SUMS.txt; detects installed CLIs (strata, claude, codex, ollama, opencode) and offers official download pages in-app."
+    },
+    "portable-full": {
+      "bundledCli": true,
+      "requiresLicenseReview": true,
+      "targets": [
+        {
+          "platform": "win32",
+          "arch": "x64"
+        },
+        {
+          "platform": "linux",
+          "arch": "x64"
+        }
+      ],
+      "notes": "Bundles third-party CLIs. Distribution requires verified licenses (R2): pass --allow-bundled-cli only after LICENSES.md review is complete."
+    }
+  }
+}

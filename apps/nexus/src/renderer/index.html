@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:" />
+  <title>ODC NEXUS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Icon sprite: every icon is a symbol here and is used as <use href="#i-name">. -->
+  <svg class="sprite" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58a6ff" /><stop offset="1" stop-color="#a371f7" /></linearGradient>
+    </defs>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M12 6v5M12 11l-6 5M12 11l6 5" stroke="url(#g-brand)" stroke-width="2.2" /><circle cx="12" cy="4.4" r="2.6" fill="url(#g-brand)" stroke="none" /><circle cx="5" cy="18.2" r="2.6" fill="url(#g-brand)" stroke="none" /><circle cx="19" cy="18.2" r="2.6" fill="url(#g-brand)" stroke="none" /></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1.2" /><rect x="2.5" y="16" width="6" height="5" rx="1.2" /><rect x="15.5" y="16" width="6" height="5" rx="1.2" /><path d="M12 8v4M5.5 16v-2a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v2" /></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.2" /><rect x="10" y="4" width="5" height="11" rx="1.2" /><rect x="17" y="4" width="4" height="7" rx="1.2" /></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M3.5 6l1.4 1.4L7.4 5M3.5 12l1.4 1.4L7.4 11M3.5 18l1.4 1.4L7.4 17" /></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.2" /><circle cx="6" cy="19" r="2.2" /><circle cx="18" cy="8" r="2.2" /><path d="M6 7.2v9.6M18 10.2a6 6 0 0 1-6 5.8H8" /></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L4.5 14H11l-1 7.5L18.5 10H12z" /></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9zM18.5 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" /></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-8M11 20V5M17 20v-6M3 20h18" /></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.8a8.2 8.2 0 0 1-11.9 7.3L4 20.5l1.5-4.7A8.2 8.2 0 1 1 21 11.8z" /></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.6 9.3a2.5 2.5 0 1 1 3.5 2.5c-.8.4-1.1.9-1.1 1.9M12 16.9v.2" /></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+    <symbol id="i-agent" viewBox="0 0 24 24"><rect x="4.5" y="8" width="15" height="11.5" rx="3" /><path d="M12 8V4.8M9.3 13v1.4M14.7 13v1.4" /><circle cx="12" cy="3.6" r="1" /></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 2.8l3 3-3 3M20 5.8H9a5 5 0 0 0-5 5v1M7 21.2l-3-3 3-3M4 18.2h11a5 5 0 0 0 5-5v-1" /></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7.5h8M17 7.5h3M4 16.5h3M12 16.5h8" /><circle cx="14.5" cy="7.5" r="2.3" /><circle cx="9.5" cy="16.5" r="2.3" /></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor" /></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor" /></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5.5v13M15 5.5v13" stroke-width="3" /></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.6 9.2A9 9 0 1 1 3 12M3.4 4.4v4.8h4.8M12 7.6V12l3 2" /></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5.5M6 11l6-6 6 6" /></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v13.5M6 13l6 6 6-6" /></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5.5M11 6l-6 6 6 6" /></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h13.5M13 6l6 6-6 6" /></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.6 4.6L19 7.4" /></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4L2.8 19.8h18.4zM12 10v4.4M12 16.9v.2" /></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5.4M12 7.6v.2" /></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11.4a8 8 0 1 0-1 4.6M20.2 4.6v6h-6" /></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5" /></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5L10.6 13.4M20.5 3.5L14.3 20.5l-3.7-7.1-7.1-3.7z" /></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.4l-8.3 8.3a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8L9.5 17.3a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7" /></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.3-4.3" /></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5L11 13M17.5 14v3.5a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2H10" /></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9 7V4.2h6V7M6.4 7l.9 13h9.4l.9-13M10.2 11v5M13.8 11v5" /></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4.5 19.5h4L19 9l-4-4L4.5 15.5zM13 7l4 4" /></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.6 12S6 5.8 12 5.8 21.4 12 21.4 12 18 18.2 12 18.2 2.6 12 2.6 12z" /><circle cx="12" cy="12" r="2.8" /></symbol>
+    <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M2.6 12S6 5.8 12 5.8 21.4 12 21.4 12 18 18.2 12 18.2 2.6 12 2.6 12zM4.5 4.5l15 15" /></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h8" /></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3.4 3.2 3.4 14.8 0 18M12 3c-3.4 3.2-3.4 14.8 0 18" /></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4" /><path d="M10.9 12.6L19.5 4M16 7.5l2.8 2.8" /></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10.5M7 10.5l5 5 5-5M5 19.5h14" /></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" /></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4.5h11l3 3v12H5zM8.5 4.5v4.6h6V4.5M8.5 19.5v-5.6h7v5.6" /></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" /><path d="M5 20a7 7 0 0 1 14 0" /></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.4 2" /></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4H18l-2.4 4.2L18 12.4H5.5" /></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.8 5.2a4.3 4.3 0 0 0-5.3 5.4L3.6 16.5a1.9 1.9 0 0 0 0 2.7l1.2 1.2a1.9 1.9 0 0 0 2.7 0l5.9-5.9a4.3 4.3 0 0 0 5.4-5.3l-2.7 2.7-3.2-.8-.8-3.2z" /></symbol>
+  </svg>
+
+  <div id="app">
+    <header id="top-bar">
+      <div class="brand"><svg class="ico logo" aria-hidden="true"><use href="#i-logo" /></svg><h1>ODC <b>NEXUS</b></h1></div>
+      <nav id="panel-launch" aria-label="Panel windows"></nav>
+      <button id="tab-panels" type="button" class="launch" aria-label="All panels" title="All panels in one window"><svg class="ico" aria-hidden="true"><use href="#i-grid" /></svg></button>
+    </header>
+
+    <aside id="left-rail">
+      <section id="project-section">
+        <h2>Project</h2>
+        <button id="open-workspace" type="button" class="wide" title="Choose the folder your agents work in"><svg class="ico" aria-hidden="true"><use href="#i-folder" /></svg><span>Open project folder</span></button>
+        <div id="workspace-list"></div>
+        <div id="workspace-path" class="muted">no workspace</div>
+      </section>
+      <section id="agents-section">
+        <h2>Agents</h2>
+        <div id="status-summary"></div>
+        <div id="agent-roster" class="roster"></div>
+      </section>
+      <section id="chats-section">
+        <h2>Chats</h2>
+        <div id="chat-list"></div>
+      </section>
+    </aside>
+
+    <main id="center-stage">
+      <section id="tree-panel">
+        <div id="tree-header">
+          <button id="tree-title" type="button" title="Choose another agent tree"><svg class="ico" aria-hidden="true"><use href="#i-tree" /></svg><span id="tree-title-text">Agent tree</span><svg class="ico small" aria-hidden="true"><use href="#i-chevron" /></svg></button>
+          <div id="tree-summary" class="muted"></div>
+          <span id="tree-dirty" class="tree-dirty"></span>
+          <button id="tree-save-now" type="button" class="hidden" title="Save the tree to its file"><svg class="ico" aria-hidden="true"><use href="#i-save" /></svg><span>Save</span></button>
+          <input id="tree-search" type="search" placeholder="Find an agent (Ctrl+F)" title="Highlight agents whose name, role, runtime or prompt matches" />
+          <button id="tree-add-child" type="button" aria-label="Add an agent" title="Add an agent under the selected one"><svg class="ico" aria-hidden="true"><use href="#i-plus" /></svg><span class="btn-word">Agent</span></button>
+          <button id="quick-actions-toggle" type="button" aria-expanded="false" aria-controls="quick-actions" title="Pause or stop all agents, collapse the tree, change many runtimes at once">Actions ▾</button>
+          <button id="tree-file-toggle" type="button" aria-expanded="false" aria-controls="tree-row" title="Load or save a .nexus tree file by path">File ▾</button>
+          <div id="tree-row" class="hidden">
+            <input id="tree-file" type="text" placeholder=".nexus file path" />
+            <button id="tree-browse" type="button" title="Browse for a .nexus file">Browse…</button>
+            <button id="tree-load" type="button">Load</button>
+            <button id="tree-save" type="button" title="Save the tree to its file">Save</button>
+            <button id="tree-save-as" type="button" title="Save the tree to another file">Save as…</button>
+          </div>
+          <div id="quick-actions" class="hidden" role="menu">
+            <div id="tree-actions">
+              <label>Runtime for new agents <select id="tree-child-runtime" title="Runtime for the next agent you add"></select></label>
+              <button id="tree-pause-all" type="button" title="Paused agents get no new tasks; running tasks finish">Pause all</button>
+              <button id="tree-stop-all" type="button" title="Stop every running agent session in this tree (asks first)">Stop all</button>
+              <button id="tree-collapse-all" type="button">Collapse all</button>
+              <button id="tree-expand-all" type="button">Expand all</button>
+              <button id="qa-worktree" type="button" title="Give the selected agent its own git worktree">Worktree for this agent</button>
+              <button id="bulk-swap-toggle" type="button" title="Change the runtime of many agents at once">Change runtimes…</button>
+            </div>
+            <div id="bulk-swap-row" class="hidden">
+              <label>In
+                <select id="bulk-scope">
+                  <option value="tree">the whole tree</option>
+                  <option value="subtree">the selected agent and below</option>
+                </select>
+              </label>
+              <label>change
+                <select id="bulk-match">
+                  <option value="all">all agents</option>
+                  <option value="runtime">agents on runtime</option>
+                  <option value="role">agents with role</option>
+                </select>
+              </label>
+              <input id="bulk-value" type="text" class="hidden" placeholder="runtime id or role" />
+              <label>to
+                <select id="bulk-target"></select>
+              </label>
+              <label title="Off: a running agent changes when its current task ends. On: it is stopped now."><input id="bulk-force" type="checkbox" /> stop running agents</label>
+              <button id="bulk-apply" type="button" class="primary" title="Idle agents change now, running ones when their task ends. Nothing is sent.">Change</button>
+            </div>
+          </div>
+          <div id="tree-errors" class="muted"></div>
+        </div>
+        <div id="tree-canvas"></div>
+        <div id="tree-tools">
+          <span id="tree-view-toggle" class="seg-btns">
+            <button id="tree-view-cards" type="button" class="active" title="Card layout">Cards</button>
+            <button id="tree-view-flow" type="button" title="Flow diagram with delegations">Flow</button>
+          </span>
+          <span id="tree-zoom-ctl" class="seg-btns">
+            <button id="tree-zoom-out" type="button" title="Zoom out (or Ctrl+wheel)">−</button>
+            <button id="tree-zoom-fit" type="button" title="Fit the whole tree to the canvas"><span id="tree-zoom-label">100%</span></button>
+            <button id="tree-zoom-in" type="button" title="Zoom in (or Ctrl+wheel)">+</button>
+            <button id="tree-zoom-center" type="button" title="Center the selected agent">◎</button>
+          </span>
+        </div>
+      </section>
+      <div id="center-split" title="Drag to resize the tree, double-click to reset" role="separator" aria-orientation="horizontal"></div>
+      <section id="chat-panel">
+        <div id="chat-head">
+          <h2 id="chat-title">Chat — no chat selected</h2>
+          <div id="agent-select-row">
+            <select id="runtime-select" title="Runtime of the selected agent" aria-label="Runtime of the selected agent"></select>
+            <button id="start-agent" type="button" title="Open a session for the selected agent. Nothing is sent until you press Send."><svg class="ico" aria-hidden="true"><use href="#i-play" /></svg><span>Start</span></button>
+            <button id="resume-agent" type="button" aria-label="Resume" title="Resume the most recent CLI session"><svg class="ico" aria-hidden="true"><use href="#i-history" /></svg><span class="btn-word">Resume</span></button>
+            <button id="stop-agent" type="button"><svg class="ico" aria-hidden="true"><use href="#i-stop" /></svg><span>Stop</span></button>
+            <button id="orchestrate-toggle" type="button" aria-expanded="false" title="Hand a task from this agent to another one">Delegate ▸</button>
+          </div>
+        </div>
+        <div id="orchestrate" class="hidden">
+          <div id="delegate-row">
+            <label>Hand to <select id="delegate-target"></select></label>
+            <select id="delegate-kind" title="A review reads only; a task may change files">
+              <option value="task">as a task</option>
+              <option value="review">for review</option>
+            </select>
+            <span class="muted">the text in the message box, or its current work when the box is empty</span>
+            <button id="delegate-send" type="button">Delegate</button>
+          </div>
+          <div class="row-line muted">To run a whole tree again and again on one goal, use a loop. <button id="orchestrate-loop" type="button" class="link">Open the Loop tab</button></div>
+        </div>
+        <div id="chat-messages" class="output"></div>
+        <div id="chat-attachments" class="hidden"></div>
+        <div id="chat-input-row">
+          <button id="chat-attach" type="button" class="icon-btn" aria-label="Attach a text file" title="Attach a text file to your next message (at most 3 files, 16 KB each; files with secrets or absolute local paths are refused). CLI agents send it to their provider directly, not filtered by Nexus."><svg class="ico" aria-hidden="true"><use href="#i-clip" /></svg></button>
+          <textarea id="chat-input" rows="1" placeholder="Message the agent (Enter sends, Shift+Enter makes a new line)"></textarea>
+          <button id="send-input" type="button" class="primary"><svg class="ico" aria-hidden="true"><use href="#i-send" /></svg><span>Send</span></button>
+        </div>
+        <div id="chat-options-row">
+          <label>Reasoning
+            <select id="reasoning-select">
+              <option value="off">Off</option>
+              <option value="low">Low</option>
+              <option value="high">High</option>
+              <option value="xhigh">X-High</option>
+            </select>
+          </label>
+          <label>Permissions
+            <select id="perm-select">
+              <option value="chat">Chat only</option>
+              <option value="ask">Ask first</option>
+              <option value="read">Read only</option>
+              <option value="auto">Auto</option>
+            </select>
+          </label>
+          <span id="perm-hint" class="warn-text" title="For sensitive work choose &quot;Ask first&quot; or a model on this computer."></span>
+          <label id="relay-toggle-label" title="On: the app passes this agent's reply to its sub-agents in tree order, runs the tree's checks, and reports back. Agents never route work themselves."><input id="relay-toggle" type="checkbox" checked /> relay to sub-agents</label>
+          <details id="chat-more">
+            <summary>More</summary>
+            <div class="pop">
+              <label id="token-limit-box">Token limit <input id="token-limit" type="number" min="256" step="256" placeholder="none" /></label>
+              <label>Count usage for build
+                <select id="build-select" title="Tag this session's usage with a build (Usage panel)">
+                  <option value="">none</option>
+                </select>
+              </label>
+              <p class="muted">Strata asks Nexus before every step that changes something or goes out. "Auto" allows work inside the project and on the web, and asks you about the rest. "Ask first" asks you every time, "Read only" lets it look but change nothing, "Chat only" gives it no tools. For other servers Permissions are only an instruction to the model. CLI agents keep the permissions of their own configuration (Claude Code's permission modes, Codex's sandbox and approval settings); Nexus never turns this choice into CLI flags. The one exception is a loop with tools: there "Read only" keeps an agent from editing, and "Chat only" or "Ask first" gives it no tools.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <div id="chat-tabs" class="chat-tabs" title="Open chats. Closing a tab does not stop an agent that is at work."></div>
+    </main>
+
+    <aside id="right-rail">
+      <div id="rail-split" role="separator" aria-orientation="vertical" tabindex="0" title="Drag to resize this panel, double-click to reset"></div>
+      <nav id="tab-bar" role="tablist">
+        <button id="tab-agent" class="tab" type="button" role="tab" title="The selected agent (Alt+A)"><svg class="ico" aria-hidden="true"><use href="#i-agent" /></svg><span>Agent</span></button>
+        <button id="tab-loop" class="tab" type="button" role="tab" title="Run the tree again and again on one goal (Alt+O)"><svg class="ico" aria-hidden="true"><use href="#i-loop" /></svg><span>Loop</span><i id="loop-dot" class="tab-dot hidden"></i></button>
+        <button id="tab-git" class="tab" type="button" role="tab" title="Changes, commits and branches (Alt+G)"><svg class="ico" aria-hidden="true"><use href="#i-branch" /></svg><span>Git</span><i id="git-count" class="tab-count hidden"></i></button>
+        <button id="tab-settings" class="tab" type="button" role="tab" title="Runtimes, keys and limits (Alt+S)"><svg class="ico" aria-hidden="true"><use href="#i-sliders" /></svg><span>Settings</span></button>
+      </nav>
+
+      <section id="panel-agent" class="rail-panel">
+        <div id="agent-inspector" class="muted">no agent selected</div>
+      </section>
+
+      <section id="panel-loop" class="rail-panel">
+        <div id="loop-about"></div>
+        <div id="loop-run-card"></div>
+        <div id="loop-setup">
+          <div class="field">
+            <div class="field-head"><label for="loop-objective">Goal</label><button id="loop-example" type="button" class="link">Use the example</button></div>
+            <textarea id="loop-objective" rows="3" placeholder="What should be there at the end?"></textarea>
+          </div>
+          <div id="loop-tune">
+            <div class="field">
+              <div class="field-head"><span>Agents may</span></div>
+              <div id="loop-tools" class="seg" role="radiogroup" aria-label="What the loop's agents may do in the project">
+                <label><input type="radio" name="loop-tools" value="off" /><span>Text only</span></label>
+                <label><input type="radio" name="loop-tools" value="read" /><span>Read files</span></label>
+                <label><input type="radio" name="loop-tools" value="write" /><span>Edit + run</span></label>
+              </div>
+              <div id="loop-tools-note" class="muted"></div>
+            </div>
+            <div class="field inline-field">
+              <label id="loop-passes-word" for="loop-passes">Passes</label>
+              <span class="stepper"><button id="loop-less" type="button" aria-label="Fewer passes">−</button><input id="loop-passes" type="number" min="1" max="20" value="3" /><button id="loop-more" type="button" aria-label="More passes">+</button></span>
+              <span id="loop-count" class="muted"></span>
+            </div>
+            <label class="switch" title="The wrap-up of a pass may ask you for something, or say that nothing is left to do. The loop then waits for you instead of running the passes that are left."><input id="loop-pause" type="checkbox" /><i></i><span>Pause when it needs me or is finished</span></label>
+            <label class="switch" title="On: every agent runs on the runtime saved in the tree, so one loop can mix Claude Code, Codex and Strata. Off: the default runtime of this computer comes first."><input id="loop-own" type="checkbox" /><i></i><span>Each agent on its own runtime</span></label>
+            <div id="loop-start-row" class="field inline-field hidden"><label for="loop-node">Run</label><select id="loop-node" title="Which part of the tree the loop runs"></select></div>
+          </div>
+        </div>
+        <div id="loop-tips"></div>
+        <div id="loop-bar">
+          <button id="loop-run" type="button" class="primary big" title="This press is your authorization for the loop's traffic and tool use"><svg class="ico" aria-hidden="true"><use href="#i-play" /></svg><span>Run loop</span></button>
+          <button id="loop-stop" type="button" class="danger big" disabled title="Stops the running agent now and starts no further pass"><svg class="ico" aria-hidden="true"><use href="#i-stop" /></svg><span>Stop</span></button>
+        </div>
+        <div id="loop-status" class="muted">no loop running</div>
+        <div id="loop-preview"></div>
+        <div id="loop-log"></div>
+        <details id="loop-finish" class="group">
+          <summary>Goal reached?</summary>
+          <p class="muted">Only you can mark a goal as met. An agent saying "done" is not enough: check the result and the tests first.</p>
+          <div class="input-row"><input id="loop-evidence" type="text" placeholder="how you checked it (optional)" /><button id="loop-complete" type="button" disabled>Mark met</button></div>
+        </details>
+      </section>
+
+      <section id="panel-git" class="rail-panel">
+        <div id="git-panel" class="muted">no workspace</div>
+        <details id="git-check" class="group">
+          <summary>Something wrong with the repository?</summary>
+          <p class="muted">Looks for detached heads, broken worktrees and branches that drifted apart, and offers a safe fix for each. Looking changes nothing.</p>
+          <button id="git-recovery-check" type="button">Check the repository</button>
+          <div id="git-recovery" class="muted"></div>
+        </details>
+      </section>
+
+      <section id="panel-settings" class="rail-panel">
+        <div class="card">
+          <div class="field">
+            <div class="field-head"><label for="default-runtime">Default runtime</label><span class="muted">this computer</span></div>
+            <select id="default-runtime" title="Used first for every agent, also for agents saved on another runtime. Only runtimes on this computer or in your network are listed; a cloud runtime runs only where you choose it. Loops can keep each agent's own runtime."></select>
+            <div id="default-runtime-note" class="muted"></div>
+            <div class="lm-row">
+              <button id="find-models" type="button" title="Look for model servers on this computer: Strata, Ollama, LM Studio and others"><svg class="ico" aria-hidden="true"><use href="#i-search" /></svg>Find local models</button>
+              <label class="switch" title="On: when your agents have no local model to run on, ODC looks for one as it starts. Only this computer is asked, and only for its list of models."><input id="look-at-start" type="checkbox" /><i></i><span>Look when ODC starts</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="sec-head"><h3>Runtimes</h3><span id="runtime-status" class="muted">detecting…</span><button id="runtimes-check" type="button" class="icon-btn" aria-label="Check the runtimes again" title="Check again which runtimes answer"><svg class="ico" aria-hidden="true"><use href="#i-refresh" /></svg></button></div>
+        <div id="settings-list"></div>
+        <details id="settings-hidden" class="group">
+          <summary>Hidden runtimes <span id="settings-hidden-count" class="muted"></span></summary>
+          <div id="settings-hidden-list"></div>
+        </details>
+        <details id="settings-add" class="group">
+          <summary>Add a runtime</summary>
+          <div class="form-grid">
+            <label>Name <input id="rt-id" type="text" placeholder="my-model" /></label>
+            <label>Kind
+              <select id="rt-kind">
+                <option value="openai">Server with an OpenAI-style address</option>
+                <option value="cli">Command-line agent</option>
+                <option value="anthropic">Anthropic API</option>
+              </select>
+            </label>
+            <label id="rt-exe-field">Command <input id="rt-exe" type="text" placeholder="my-agent" /></label>
+            <label id="rt-base-field">Address <input id="rt-base" type="text" placeholder="http://127.0.0.1:8080/v1" /></label>
+            <label id="rt-model-field">Model <input id="rt-model" type="text" placeholder="optional" /></label>
+            <button id="rt-add" type="button" class="primary">Add runtime</button>
+          </div>
+        </details>
+        <details id="settings-project" class="group" open>
+          <summary>This project <span id="settings-project-name" class="muted"></span></summary>
+          <div class="field"><div class="field-head"><span>Runtimes allowed here</span></div><div id="disabled-runtimes" class="chips"></div></div>
+          <div class="num-row"><label for="conc-ops">Sessions at once per agent</label><input id="conc-ops" type="number" min="1" max="8" step="1" title="1 to 8, default 2" /></div>
+          <div class="num-row"><label for="conc-subs">Delegations at once per agent</label><input id="conc-subs" type="number" min="0" max="8" step="1" title="0 to 8, default 1" /></div>
+          <div class="num-row"><label for="conc-timeout">Stop a loop step after (minutes)</label><input id="conc-timeout" type="number" min="1" max="1440" step="1" title="1 to 1440, default 30. A loop or delegated session that takes longer is stopped and recorded as a timeout." /></div>
+        </details>
+        <details id="settings-loops" class="group">
+          <summary>Loops and sessions</summary>
+          <div class="num-row"><label for="loop-cap">Most passes per loop</label><input id="loop-cap" type="number" min="1" max="2000000000" step="1" title="1 to 2,000,000,000, default 20" /></div>
+          <div class="num-row"><label for="tree-cap">Agent sessions at once, whole tree</label><input id="tree-cap" type="number" min="1" max="64" step="1" title="1 to 64, default 16. New starts, delegations and loop steps are refused while this many sessions run." /></div>
+          <div class="num-row"><label for="negotiation-cap">Rounds two agents may negotiate</label><input id="negotiation-cap" type="number" min="1" max="20" step="1" title="1 to 20, default 4. For agents with negotiate= in the tree file." /></div>
+        </details>
+        <details id="settings-limits" class="group">
+          <summary>Text passed between agents <span id="limits-current" class="muted"></span></summary>
+          <p class="muted">Each preset is sized so that the most text a step can carry fits the context window of the model. Cut text is always marked.</p>
+          <div id="limits-panel">
+            <label class="num-row"><span>Fits a model with</span><select id="limits-preset"></select></label>
+            <details class="group inner">
+              <summary>Every single limit (characters)</summary>
+              <div id="relay-limits"></div>
+              <div id="pipeline-caps"></div>
+            </details>
+            <button id="limits-reset" type="button">Back to the defaults</button>
+          </div>
+        </details>
+      </section>
+    </aside>
+
+    <footer id="status-bar">
+      <span id="status-text" title="Third-party CLI agents and Strata's own agent open their own connections; that traffic does not pass Nexus' filter. Traffic from Nexus itself (API runtimes, connectors) does.">CLI agents and Strata's web lookups go out directly, NOT filtered by Nexus. Nexus' own traffic is filtered.</span>
+      <span id="usage-bar"><span id="usage-line1"></span><span id="usage-line2" class="hidden"></span></span>
+      <span id="status-live"></span>
+    </footer>
+
+    <div id="panel-overlay" class="hidden">
+      <div id="panel-overlay-inner" role="dialog" aria-modal="true" aria-label="Panels">
+        <nav id="panel-overlay-tabs"></nav>
+        <div id="panel-overlay-main">
+          <header id="panel-overlay-head">
+            <div><h2 id="panel-overlay-title"></h2><p id="panel-overlay-about" class="muted"></p></div>
+            <button id="panel-overlay-close" type="button" class="icon-btn" aria-label="Close" title="Close (Esc)"><svg class="ico" aria-hidden="true"><use href="#i-x" /></svg></button>
+          </header>
+          <div id="panel-overlay-body">
+            <section id="panel-trees">
+              <div class="bar">
+                <input id="library-search" type="search" placeholder="Find a tree, for example: article, code, plan" />
+                <button id="library-browse" type="button"><svg class="ico" aria-hidden="true"><use href="#i-folder" /></svg><span>Open a file…</span></button>
+                <button id="library-new" type="button"><svg class="ico" aria-hidden="true"><use href="#i-plus" /></svg><span>New tree</span></button>
+              </div>
+              <div id="library-list"></div>
+            </section>
+            <section id="panel-board">
+              <div class="bar">
+                <select id="board-select" aria-label="Board"></select>
+                <span class="input-row"><input id="board-name" type="text" placeholder="name of a new board" /><button id="board-create" type="button"><svg class="ico" aria-hidden="true"><use href="#i-plus" /></svg><span>New board</span></button></span>
+                <span class="grow"></span>
+                <button id="board-remove" type="button" class="quiet" title="Delete this board with all its cards"><svg class="ico" aria-hidden="true"><use href="#i-trash" /></svg><span>Delete board</span></button>
+              </div>
+              <div class="bar" id="milestone-bar">
+                <span class="muted">Milestones</span>
+                <div id="milestone-list" class="chips"></div>
+                <span class="input-row"><input id="milestone-input" type="text" placeholder="add a milestone" /><input id="milestone-due" type="date" title="Due date (optional)" aria-label="Due date" /><button id="milestone-add" type="button" class="icon-btn" aria-label="Add milestone" title="Add milestone"><svg class="ico" aria-hidden="true"><use href="#i-plus" /></svg></button></span>
+              </div>
+              <div id="board-msg" class="muted"></div>
+              <div id="board-columns"></div>
+              <div id="board-addcol-row" class="input-row"><input id="column-name" type="text" placeholder="name of a new column" /><button id="column-add" type="button"><svg class="ico" aria-hidden="true"><use href="#i-plus" /></svg><span>Column</span></button></div>
+            </section>
+            <section id="panel-build">
+              <div class="bar">
+                <select id="build-panel-select" aria-label="Build"></select>
+                <span class="input-row"><input id="build-name" type="text" placeholder="name of a new build" /><button id="build-create" type="button"><svg class="ico" aria-hidden="true"><use href="#i-plus" /></svg><span>New build</span></button></span>
+                <span class="grow"></span>
+                <button id="build-remove" type="button" class="quiet" title="Delete this build with its steps"><svg class="ico" aria-hidden="true"><use href="#i-trash" /></svg><span>Delete build</span></button>
+              </div>
+              <div id="build-msg" class="muted"></div>
+              <div id="build-plan"></div>
+              <div id="build-add-row" class="input-row">
+                <input id="build-step-input" type="text" placeholder="add a step" />
+                <label id="build-approval-label" title="You must approve this step before the build can be completed"><input id="build-step-approval" type="checkbox" /> needs my approval</label>
+                <button id="build-step-add" type="button">Add step</button>
+              </div>
+              <div id="build-actions" class="bar">
+                <button id="build-complete" type="button" class="primary">Complete build and write the report</button>
+                <button id="build-deliver" type="button">Send the report to the chat</button>
+              </div>
+            </section>
+            <section id="panel-worktree">
+              <div class="bar input-row"><input id="worktree-name" type="text" placeholder="name of the task" /><button id="worktree-create" type="button"><svg class="ico" aria-hidden="true"><use href="#i-plus" /></svg><span>New worktree</span></button></div>
+              <div id="worktree-panel" class="muted">no workspace</div>
+            </section>
+            <section id="panel-automate">
+              <div id="auto-msg" class="muted"></div>
+              <div class="cols">
+                <div class="card">
+                  <h3>Workflows</h3>
+                  <p class="muted">Steps the app carries out for you, one per line. {agent} stands for the agent's name.</p>
+                  <div id="auto-workflow-row" class="input-row">
+                    <select id="workflow-select" aria-label="Workflow"></select>
+                    <button id="workflow-remove" type="button" class="icon-btn" aria-label="Delete workflow" title="Delete this workflow"><svg class="ico" aria-hidden="true"><use href="#i-trash" /></svg></button>
+                  </div>
+                  <textarea id="workflow-steps" rows="5" spellcheck="false" placeholder="Click a step below to add it here."></textarea>
+                  <div id="workflow-adds" class="chips"></div>
+                  <button id="workflow-save" type="button" class="primary">Save steps</button>
+                  <div id="auto-wf-actions" class="input-row">
+                    <input id="workflow-name" type="text" placeholder="name of a new workflow" />
+                    <button id="workflow-create" type="button">Create</button>
+                  </div>
+                </div>
+                <div class="card">
+                  <h3>When it runs</h3>
+                  <p class="muted">A trigger starts a workflow by itself. A delegated or passed-on task ends its session when it is done; a chat's session ends when you stop it or close its tab.</p>
+                  <div id="auto-triggers"></div>
+                  <div id="auto-trig-add" class="input-row">
+                    <span class="muted">When an agent's session ends,</span>
+                    <select id="trig-workflow" aria-label="Workflow to run"></select>
+                    <button id="trig-add" type="button">Add</button>
+                  </div>
+                </div>
+                <div class="card">
+                  <h3>Connections</h3>
+                  <p class="muted">API addresses a workflow may use. Each must be switched on for this project; the traffic passes Nexus' filter.</p>
+                  <div id="auto-connectors"></div>
+                  <details class="group">
+                    <summary>Add a connection</summary>
+                    <div id="auto-conn-add" class="form-grid">
+                      <label>Name <input id="conn-id" type="text" placeholder="my-server" /></label>
+                      <label>Kind <select id="conn-kind"><option value="openai-compat">OpenAI-style address</option><option value="anthropic">Anthropic API</option></select></label>
+                      <label>Address <input id="conn-url" type="text" placeholder="http://127.0.0.1:8080/v1" /></label>
+                      <label>Model <input id="conn-model" type="text" placeholder="optional" /></label>
+                      <label class="switch"><input id="conn-enabled" type="checkbox" /><i></i><span>Switched on</span></label>
+                      <button id="conn-add" type="button">Add connection</button>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </section>
+            <section id="panel-skills">
+              <div id="skills-msg" class="muted"></div>
+              <div class="cols two">
+                <div class="card">
+                  <h3>Skills</h3>
+                  <p class="muted">Instructions your agents get when they start. Switch on the ones you want.</p>
+                  <div id="skill-list"></div>
+                  <details class="group">
+                    <summary>Write a skill</summary>
+                    <div id="skill-add" class="form-grid">
+                      <label>Name <input id="skill-name" type="text" placeholder="House style" /></label>
+                      <label>What it is for <input id="skill-desc" type="text" placeholder="How we write" /></label>
+                      <label>Instructions <textarea id="skill-body" rows="5" placeholder="Short sentences. No jargon."></textarea></label>
+                      <button id="skill-create" type="button">Add skill</button>
+                    </div>
+                  </details>
+                </div>
+                <div class="card">
+                  <h3>Plugins</h3>
+                  <p class="muted">Bundles of skills as a JSON file. A plugin never contains code that runs.</p>
+                  <div id="plugin-list"></div>
+                  <details class="group">
+                    <summary>Install a plugin</summary>
+                    <div id="plugin-add" class="form-grid">
+                      <textarea id="plugin-json" rows="6" placeholder='{"id":"my-plugin","name":"My Plugin","version":"0.1.0","skills":[{"name":"…","body":"…"}]}'></textarea>
+                      <button id="plugin-install" type="button">Install</button>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </section>
+            <section id="panel-trackers">
+              <div id="trackers-msg" class="muted"></div>
+              <div class="bar">
+                <select id="tracker-select" aria-label="Group usage by"></select>
+                <span class="grow"></span>
+                <label id="tracker-context-row" class="muted">This project belongs to <input id="tracker-client" type="text" placeholder="client" /> <input id="tracker-product" type="text" placeholder="product" /></label>
+              </div>
+              <div id="tracker-totals"></div>
+              <p class="muted">Token numbers are estimates from the text length unless marked as reported by the API.</p>
+              <details class="group">
+                <summary>Group usage in another way</summary>
+                <div id="tracker-add" class="input-row">
+                  <input id="tracker-name" type="text" placeholder="name" />
+                  <input id="tracker-dims" type="text" placeholder="labels, for example: client, product" />
+                  <button id="tracker-create" type="button">Add</button>
+                  <button id="tracker-remove" type="button" class="quiet" title="Remove the chosen custom grouping">Remove this grouping</button>
+                </div>
+              </details>
+            </section>
+            <section id="panel-conv">
+              <div id="conv-tree" class="muted">open a workspace and an agent tree to see the conversation tree</div>
+            </section>
+            <section id="panel-help">
+              <div id="help-content"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="attach-modal" class="hidden">
+      <div id="attach-modal-inner">
+        <h3 id="attach-title">Attachments</h3>
+        <section id="attach-docs-section">
+          <h4>Documents</h4>
+          <div id="attach-docs" class="muted"></div>
+          <input id="attach-doc-name" type="text" placeholder="document name" />
+          <textarea id="attach-doc-body" rows="6" placeholder="document text"></textarea>
+          <button id="attach-doc-save" type="button">Save document</button>
+        </section>
+        <section id="attach-draw-section">
+          <h4>Drawings</h4>
+          <div id="attach-drawings" class="muted"></div>
+          <canvas id="attach-canvas" width="396" height="200"></canvas>
+          <div id="attach-draw-row">
+            <input id="attach-color" type="color" value="#58a6ff" aria-label="Pen colour" />
+            <button id="attach-clear" type="button">Clear</button>
+            <input id="attach-draw-name" type="text" placeholder="drawing name" />
+            <button id="attach-draw-save" type="button">Save drawing</button>
+          </div>
+        </section>
+        <div id="attach-msg" class="muted"></div>
+        <button id="attach-close" type="button">Close</button>
+      </div>
+    </div>
+
+    <dialog id="choice"></dialog>
+    <div id="toasts" role="status" aria-live="polite"></div>
+  </div>
+  <!-- Renderer panels: global scripts, loaded in order; core defines state and
+       types, the rest register functions called after load. -->
+  <script src="core-bundle.js"></script>
+  <script src="renderer-core.js"></script>
+  <script src="renderer-ui.js"></script>
+  <script src="renderer-tree.js"></script>
+  <script src="renderer-library.js"></script>
+  <script src="renderer-chat.js"></script>
+  <script src="renderer-loop.js"></script>
+  <script src="renderer-inspector.js"></script>
+  <script src="renderer-settings.js"></script>
+  <script src="renderer-models.js"></script>
+  <script src="renderer-git.js"></script>
+  <script src="renderer-shell.js"></script>
+  <script src="renderer-boards.js"></script>
+  <script src="renderer-builds.js"></script>
+  <script src="renderer-automation.js"></script>
+  <script src="renderer-skills.js"></script>
+  <script src="renderer-trackers.js"></script>
+</body>
+</html>

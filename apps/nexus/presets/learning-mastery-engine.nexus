@@ -1,0 +1,16 @@
+# ODC NEXUS agent tree (declarative — FOUNDATION.MD D9)
+# title: Learn Anything
+# about: Teaches you a subject one lesson per pass. You answer the exercises, and the next lesson builds on your answers.
+# example: Teach me to read music from zero, 20 minutes a day.
+# files: learning/ (a lesson and an answer sheet per pass)
+# you: answer the exercises in the newest learning/answers file, then press Continue
+# loop: tools=write pause=yes
+project: LearningMasteryEngine
+
+[node Orchestrator] runtime=default role=orchestrator prompt="You lead a course for one learner in the folder learning/. When you plan: read learning/progress.md and the learner's newest answers, and decide what the next lesson covers; what was not understood comes before anything new. When you wrap up: say in two sentences what the answers showed and what the new lesson teaches, then ask the owner to read it and fill in its answer file. One lesson per pass; never answer for the learner."
+[node Assess] parent=Orchestrator runtime=default role=analyst prompt="Grade the learner's newest answers, learning/answers-NN.md: right, partly right, or wrong, with the reason for each; learning/solutions-NN.md has the solutions. Write the result and the gaps in learning/progress.md. Before the first lesson, write the goal and the starting level there instead. If the newest answers are empty, say so and invent nothing."
+[node Plan] parent=Orchestrator runtime=default role=architect prompt="Keep learning/plan.md: the steps from the learner's level to the goal, one lesson per step, marked done, next, or later. Fit the next step to the gaps Assess found."
+[node Teach] parent=Orchestrator runtime=default role=teacher prompt="Write the next lesson as learning/lesson-NN.md with the next free number: one idea, a plain explanation, a worked example, a common mistake, and a three-line summary, short enough for one sitting. If the exercises of the last lesson are still unanswered, write no new one and say so."
+[node Practice] parent=Orchestrator runtime=default role=generator prompt="If the newest lesson has no learning/answers-NN.md yet, write it: five to eight exercises from easy to hard, one of them on an earlier lesson, each followed by a line 'Your answer:' left empty. Keep the solutions out of this file. If the file is there, leave it as it is: the learner writes in it."
+[node Test] parent=Orchestrator runtime=default role=reviewer prompt="Solve every new exercise yourself, using only the lesson. List exercises that are unclear, unsolvable, or not covered by the lesson, and any mistake in the lesson itself. Give your solutions. Do NOT modify anything."
+[node Identify] parent=Orchestrator runtime=default role=editor prompt="Fix what Test found in the new lesson and its exercises. Save the solutions as learning/solutions-NN.md, and note in learning/progress.md what to look for in the learner's answers."

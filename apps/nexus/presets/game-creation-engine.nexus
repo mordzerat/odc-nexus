@@ -1,0 +1,15 @@
+# ODC NEXUS agent tree (declarative — FOUNDATION.MD D9)
+# title: Game Maker
+# about: Makes a small browser game you can play, then tunes it pass by pass.
+# example: A one-button space game about dodging meteors that gets harder every ten seconds.
+# files: game/ (open game/index.html)
+# loop: tools=write pause=yes
+# gate: node --test game/logic.test.cjs
+project: GameCreationEngine
+
+[node Orchestrator] runtime=default role=orchestrator prompt="You lead the making of a small browser game in the folder game/. When you plan: read what is in game/ and choose one goal for this pass; the first pass makes a playable core, later passes add or fix the one thing that makes it more fun. When you wrap up: state what can be played now, what the tests show, and the next goal. The game is finished when it has a start, a goal, an end, and a restart, and the tests pass."
+[node Design] parent=Orchestrator runtime=default role=designer prompt="Keep game/design.md current: the player's goal, the controls for keyboard and touch, the rules with their numbers, and what this pass changes."
+[node Build] parent=Orchestrator runtime=default role=implementer prompt="Build this pass in game/: index.html, the drawing and input code, and logic.js with the rules as plain functions that need no screen; let it also export them for node, so they can be tested. No libraries, and nothing loaded from other servers. Give the page the rule [hidden] { display: none !important; }, because any other display rule would show parts that should be hidden. Cover the rules in game/logic.test.cjs, a node --test file, and run it."
+[node Test] parent=Orchestrator runtime=default role=tester prompt="Run node --test game/logic.test.cjs, then follow the code through a whole game: start, win, lose, restart, a resized window, very fast input. List each fault with file, line, and how to trigger it. Do not fix anything."
+[node Balance] parent=Orchestrator runtime=default role=analyst prompt="Check the numbers in the rules: how long a round lasts, how fast it gets harder, and whether one tactic always wins. Measure with a small script, game/simulate.cjs, where you can. Give at most three number changes, each with its reason."
+[node Refine] parent=Orchestrator runtime=default role=implementer prompt="Fix the faults from Test and apply the number changes from Balance, then run the tests again. Report what the player will notice."

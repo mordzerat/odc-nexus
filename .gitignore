@@ -1,0 +1,31 @@
+# Secrets & local state — never commit (SECURITY.md §1)
+.env
+.env.*
+!.env.example
+!.env.template
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.*
+credentials.*
+# Source files legitimately named credentials.* must stay under version
+# control (ipc.ts imports src/main/credentials — without these negations
+# a fresh clone cannot build). Scoped to src/ and test/ so runtime state
+# under data/ (e.g. credentials.enc) remains ignored.
+!apps/nexus/src/**/credentials.*
+!apps/nexus/test/**/credentials.*
+
+# Dependencies & build artifacts
+node_modules/
+dist/
+dist-packages/
+build/
+out/
+coverage/
+
+# App runtime state (settings, credentials, usage, worktrees) — never commit
+apps/nexus/data/
+
+# Local git bundle backups (HANDOVER §3A R7) — copy off-disk, never commit
+backups/

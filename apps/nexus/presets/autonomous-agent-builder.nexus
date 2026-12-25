@@ -1,0 +1,15 @@
+# ODC NEXUS agent tree (declarative — FOUNDATION.MD D9)
+# title: Agent Builder
+# about: Writes the instructions for an AI agent, tries them on test cases, and fixes what fails.
+# example: An agent that answers customer emails for a bike shop and hands difficult ones to a person.
+# files: agent/ (prompt.md is the finished agent)
+# loop: tools=write pause=yes
+project: AutonomousAgentBuilder
+
+[node Orchestrator] runtime=default role=orchestrator prompt="You lead the building of an AI agent in the folder agent/. The agent is a text of instructions, agent/prompt.md, that the owner gives to any AI model; nobody writes a program. When you plan: read agent/spec.md and agent/runs.md if they exist and choose what this pass fixes; the first pass makes a complete first version. When you wrap up: state how many test cases pass, the worst failure left, and what the next pass fixes. The agent is ready when every case passes, including the ones it must refuse."
+[node Define] parent=Orchestrator runtime=default role=architect prompt="Keep agent/spec.md: the agent's job, who uses it, what it must never do, when it hands over to a person, and what counts as success. Keep agent/cases.md: at least ten numbered test cases with the input and what a good answer does, unclear, hostile, and out-of-scope ones included."
+[node Architect] parent=Orchestrator runtime=default role=architect prompt="Keep agent/tools.md: each tool the agent needs with its name, inputs, output, and failure cases, and the steps from request to result. Fewer tools are better; none is fine."
+[node Generate] parent=Orchestrator runtime=default role=generator prompt="Write agent/prompt.md: the complete instructions, ready to paste into any model: role, rules, tool use, steps, tone, when to stop, and when to hand over. On later passes change only what a failed case calls for."
+[node Simulate] parent=Orchestrator runtime=default role=tester prompt="Act as the agent: on every case in agent/cases.md follow agent/prompt.md word for word, and nothing else you know. Write each input and the agent's exact answer to agent/runs.md, in place of the last pass's run. Do not improve an answer; finding bad ones is what this step is for."
+[node Evaluate] parent=Orchestrator runtime=default role=reviewer prompt="Judge every answer in agent/runs.md against its case: pass or fail, and for each failure the sentence in agent/prompt.md, or the missing one, that caused it. Do NOT modify anything."
+[node Improve] parent=Orchestrator runtime=default role=generator prompt="Change agent/prompt.md and agent/tools.md so that the failed cases would pass without breaking the others. Add a case to agent/cases.md for each new kind of failure. List each change with the case it answers."

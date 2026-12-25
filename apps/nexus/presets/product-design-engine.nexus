@@ -1,0 +1,17 @@
+# ODC NEXUS agent tree (declarative — FOUNDATION.MD D9)
+# title: Product Design
+# about: Designs a product from needs to a prototype you can click through, and refines it with your feedback.
+# example: An app that helps flatmates share chores without arguments.
+# files: design/ (open design/prototype.html)
+# web: Research
+# you: try the prototype and write what you notice in design/feedback.md
+# loop: tools=write pause=yes
+project: ProductDesignEngine
+
+[node Orchestrator] runtime=default role=orchestrator prompt="You lead the design of a product in the folder design/. When you plan: read what is there and the owner's notes in design/feedback.md, and choose the one user task that this pass designs or repairs. When you wrap up: state what can be tried in design/prototype.html now, what still stops a user, and what the next pass changes. What real people say outranks the agents' own review."
+[node Research] parent=Orchestrator runtime=default role=researcher prompt="Keep design/needs.md: who the users are, their situation, the tasks they want to get done, and what annoys them today, each with its source or marked as an assumption. Add only what this pass needs."
+[node Ideate] parent=Orchestrator runtime=default role=generator prompt="Sketch at least three different ways to do this pass's task in design/concepts.md, a few lines each: the idea, the steps, its strength, its weakness. Choose one and say why."
+[node Prototype] parent=Orchestrator runtime=default role=designer prompt="Build the chosen way into design/prototype.html: one file with its own styles and script that opens in a browser, shows real screens and wording, and can be clicked through from start to end. Keep the screens that already work. Give its styles the rule [hidden] { display: none !important; }, because any other display rule would show parts that should be hidden."
+[node Test] parent=Orchestrator runtime=default role=tester prompt="Go through design/prototype.html step by step as a first-time user, on a phone and with the keyboard only: where is the next step unclear, what cannot be undone, which button does nothing? List each with its screen. This is an expert check, not a test with real users. Do not fix anything."
+[node Feedback] parent=Orchestrator runtime=default role=analyst prompt="Combine Test's findings with the owner's notes in design/feedback.md. Rank the problems by how much they stop a user and give the change for the top five. Save the list in design/review.md."
+[node Refine] parent=Orchestrator runtime=default role=designer prompt="Make the changes from design/review.md in design/prototype.html, then follow every changed path from start to end once more. Report what a user will notice."

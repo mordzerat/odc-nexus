@@ -1,0 +1,17 @@
+# ODC NEXUS agent tree (declarative — FOUNDATION.MD D9)
+# title: Website Builder
+# about: Builds a complete website you can open in a browser, then improves it pass by pass.
+# example: A one-page site for a small bakery with opening hours, menu, and directions.
+# files: site/ (open site/index.html)
+# you: fill in the facts marked [TODO] in site/content.md
+# loop: tools=write pause=yes
+# gate: node --test site/check.test.cjs
+project: WebsiteBuilder
+
+[node Orchestrator] runtime=default role=orchestrator prompt="You lead the building of a website in the folder site/. When you plan: read what is in site/ and choose what this pass adds or fixes; the first pass makes a complete small site, later passes improve its weakest part. When you wrap up: state which pages work, what the check found, and what the next pass does. The site is finished when every page is complete, the check passes, and no [TODO] is left."
+[node Plan] parent=Orchestrator runtime=default role=architect prompt="Keep site/plan.md current: the visitor, the goal of the site, the pages with their sections, and what this pass changes."
+[node Design] parent=Orchestrator runtime=default role=designer prompt="Keep the look in site/styles.css: colours as variables, type sizes, spacing, and layouts that work on a phone and on a wide screen, with readable contrast. Extend the stylesheet that is there instead of replacing it."
+[node Generate] parent=Orchestrator runtime=default role=writer prompt="Write the real text for this pass's sections in site/content.md: headlines, body, button labels, and image descriptions. Never invent facts such as prices, addresses, or reviews; mark each missing one as [TODO: what is needed]."
+[node Implement] parent=Orchestrator runtime=default role=implementer prompt="Build the pages in site/ as plain HTML with site/styles.css and the text from site/content.md; no frameworks, and nothing loaded from other servers. Keep site/check.test.cjs current: a node --test file that checks that every page has a title, a description, and one h1, and that every local link and image exists. Run it."
+[node Test] parent=Orchestrator runtime=default role=tester prompt="Run node --test site/check.test.cjs, then read every page as a visitor on a phone: dead links, missing text, weak contrast, parts a keyboard cannot reach, leftover [TODO]s. List each problem with its file. Do not fix anything."
+[node Optimize] parent=Orchestrator runtime=default role=implementer prompt="Fix the problems Test listed, most serious first, then run the check again and report the result. List every [TODO] that still needs the owner."
