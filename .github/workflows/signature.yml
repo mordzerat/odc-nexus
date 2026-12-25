@@ -1,0 +1,40 @@
+# Turns red when the sender of a pull request has not signed the contributor
+# agreement. GitHub always runs the version on main, so a pull request cannot
+# change this check. It only reads the list of signatures and never runs
+# anything from the pull request. Keep it that way.
+name: Contributor agreement
+
+on:
+  pull_request_target:
+
+permissions:
+  contents: read
+
+jobs:
+  signature:
+    name: Signature
+    # The owner has nothing to sign. Dependabot is GitHub's own update service.
+    if: >-
+      github.event.pull_request.user.login != github.repository_owner &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Look for the sender's line in CONTRIBUTORS.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SENDER: ${{ github.event.pull_request.user.login }}
+          REQUEST: refs/pull/${{ github.event.pull_request.number }}/head
+        run: |
+          list() { gh api "repos/$GITHUB_REPOSITORY/contents/CONTRIBUTORS.md?ref=$1" -H 'Accept: application/vnd.github.raw+json'; }
+          signature="^- .+ \(GitHub account @?$SENDER\), .*[0-9].*: I have read version [0-9]+ of the contributor agreement and agree to it"
+          # The line comes with this pull request, or is on main from an earlier one.
+          for place in "$REQUEST" main; do
+            if list "$place" | grep -Eiq "$signature"; then
+              echo "$SENDER has signed the contributor agreement."
+              exit 0
+            fi
+          done
+          line=$(list main | sed -n 's/^> - /- /p' | sed "s/account ACCOUNT/account $SENDER/")
+          echo "::error title=Signature missing::Please read CONTRIBUTOR-AGREEMENT.md. If you agree, add this line to the end of CONTRIBUTORS.md in this pull request, with your name and the date filled in: $line"
+          exit 1

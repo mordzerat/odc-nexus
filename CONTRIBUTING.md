@@ -8,7 +8,7 @@ Help is welcome: bug reports, ideas, texts, and code.
    to ODC Nexus for good and cannot be taken back. You are named as a contributor, and you may keep
    using your own work in any way you like.
 2. Add your line to [CONTRIBUTORS.md](CONTRIBUTORS.md) in your first pull request. It is your
-   signature; without it a change cannot be accepted.
+   signature; without it a change cannot be accepted, and the check "Signature" stays red.
 
 For a larger change, open an issue first, so that nobody works for nothing.
 
