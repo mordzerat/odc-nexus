@@ -26,6 +26,9 @@ npm start
 The first line makes git run all checks before every commit. You can run them yourself with
 `npm run verify`, and for changes to the window also `npm run smoke`.
 
+GitHub runs both on Windows and Linux for every pull request. For your first one it waits until the
+owner allows it.
+
 ## What a change needs
 
 - It follows [AGENTS.md](AGENTS.md): every function has its specification block, everything the app

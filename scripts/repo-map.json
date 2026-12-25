@@ -21386,7 +21386,7 @@
           "key": "apps/nexus/src/main/main.ts:buildSmokeProbe",
           "kind": "function",
           "line": 52,
-          "endLine": 871,
+          "endLine": 872,
           "params": [
             "cwd",
             "fixtureDir"
@@ -21429,8 +21429,8 @@
           "name": "runSmokeTest",
           "key": "apps/nexus/src/main/main.ts:runSmokeTest",
           "kind": "function",
-          "line": 880,
-          "endLine": 947,
+          "line": 881,
+          "endLine": 948,
           "params": [
             "win"
           ],
@@ -21465,8 +21465,8 @@
           "name": "error",
           "key": "apps/nexus/src/main/main.ts:error",
           "kind": "arrow",
-          "line": 895,
-          "endLine": 899,
+          "line": 896,
+          "endLine": 900,
           "params": [
             "args"
           ],
@@ -21501,8 +21501,8 @@
           "name": "cleanupFixture",
           "key": "apps/nexus/src/main/main.ts:cleanupFixture",
           "kind": "arrow",
-          "line": 911,
-          "endLine": 911,
+          "line": 912,
+          "endLine": 912,
           "params": [],
           "exported": false,
           "sps": {
@@ -21527,8 +21527,8 @@
           "name": "runSnapshot",
           "key": "apps/nexus/src/main/main.ts:runSnapshot",
           "kind": "function",
-          "line": 957,
-          "endLine": 988,
+          "line": 958,
+          "endLine": 989,
           "params": [
             "win"
           ],
@@ -21563,8 +21563,8 @@
           "name": "useAppLocalProfile",
           "key": "apps/nexus/src/main/main.ts:useAppLocalProfile",
           "kind": "function",
-          "line": 999,
-          "endLine": 1007,
+          "line": 1000,
+          "endLine": 1008,
           "params": [],
           "exported": false,
           "sps": {
@@ -21589,8 +21589,8 @@
           "name": "runDemoLoop",
           "key": "apps/nexus/src/main/main.ts:runDemoLoop",
           "kind": "function",
-          "line": 1022,
-          "endLine": 1063,
+          "line": 1023,
+          "endLine": 1064,
           "params": [
             "win"
           ],
@@ -63093,7 +63093,7 @@
         "file": "apps/nexus/src/main/main.ts",
         "name": "buildSmokeProbe",
         "line": 52,
-        "lines": 820
+        "lines": 821
       },
       {
         "file": "apps/nexus/src/main/session.ts",

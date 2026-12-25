@@ -34,6 +34,8 @@ Commit ids and branch names from before 2026-12-25 belong to the old history, wh
    A tracked pre-commit hook (`scripts/hooks/pre-commit`) runs `npm run verify` on every commit;
    enable it once per clone from the repo root with `git config core.hooksPath scripts/hooks`.
    It does not run smoke (needs a display) — run `npm run smoke` yourself for UI/main changes.
+   GitHub runs both on Windows and Ubuntu 24.04 for every pull request and every commit on `main`
+   (`.github/workflows/tests.yml`).
    Smoke probes must not assume which runtimes are installed or set as the machine default: check
    a node's *saved* runtime through `state.doc`, and its *displayed* runtime only against
    `effectiveNodeRuntime` (the 2026-12-11 review found two probes broken by exactly that).
@@ -339,7 +341,7 @@ checks also pass on Ubuntu 24.04. No key, password, or private path in any versi
 | P5 | Electron was behind (45.6.1). | **Fixed 2026-12-25** — 45.8.2; look for a newer one before each release. |
 | P6 | The Linux package was never started (S2). Ubuntu 23.10 and newer may refuse Electron's sandbox. | **Tested 2026-12-25** — package and source start on Ubuntu 24.04 (WSL) once `libnss3` and `libasound2t64` are installed. The refusal, provoked with `--disable-namespace-sandbox`, goes away when `chrome-sandbox` belongs to root with mode 4755; the front page says how. Both packages are in release 0.1.0. Open: a full Linux desktop. |
 | P7 | The Windows program is not signed, so Windows warns at the first start. | Said in `README.md`; signing itself is open (needs a paid certificate). |
-| P8 | Nothing runs the checks on GitHub; security problems need a private way in. | Checks: open. Reports: `SECURITY.md` names GitHub's private reporting. GitHub offers it only for public projects, so the owner switches it on right after going public. |
+| P8 | Nothing runs the checks on GitHub; security problems need a private way in. | **Fixed 2026-12-25** — `.github/workflows/tests.yml` runs `npm run verify` and the self-test on Windows and Ubuntu 24.04. GitHub's private reporting, which `SECURITY.md` names, is on since the project went public. |
 
 ## 4. Owner answers already given (Stages B, C, D, G)
 

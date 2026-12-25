@@ -404,7 +404,8 @@ function buildSmokeProbe(cwd: string, fixtureDir: string): string {
     try {
       const sel = document.getElementById('runtime-select');
       const opts = Array.from(sel.options);
-      const installed = opts.filter((o) => o.value && !(o.textContent || '').includes('not installed') && !(o.textContent || '').includes('unknown'));
+      // A runtime that cannot run says why in parentheses; so does the default token.
+      const installed = opts.filter((o) => o.value && !(o.textContent || '').includes('('));
       const cur = opts[sel.selectedIndex];
       const curText = cur ? (cur.textContent || '') : '';
       const locals = coreRegistry.localRuntimeIds(state.effective).filter((id) => runtimeUsable(id));

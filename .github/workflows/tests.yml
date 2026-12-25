@@ -1,0 +1,67 @@
+# Runs the project's own checks on GitHub's machines, for every pull request and
+# every commit on main. It may only read the project, holds no secrets, and
+# reaches no AI model.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false # one system failing does not stop the other
+      matrix:
+        include:
+          - name: Windows
+            machine: windows-latest
+          - name: Linux
+            machine: ubuntu-24.04
+            screen: xvfb-run --auto-servernum # the machine has no screen
+    defaults:
+      run:
+        working-directory: apps/nexus
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22 # the oldest one ODC supports
+
+      - name: Install
+        run: npm ci
+
+      - name: Build, unit tests, map, specifications, policy
+        run: npm run verify
+
+      - name: Download Electron
+        run: node node_modules/electron/install.js
+
+      # The same permission README.md asks for under "It does not start?".
+      - name: Permission for Electron's sandbox
+        if: runner.os == 'Linux'
+        run: |
+          sudo chown root:root node_modules/electron/dist/chrome-sandbox
+          sudo chmod 4755 node_modules/electron/dist/chrome-sandbox
+
+      # GitHub checks out a pull request without a branch; the self-test expects one.
+      - name: Give the checkout a branch
+        run: git switch -c checks
+
+      # GitHub's Windows machine starts with a screen smaller than ODC's window.
+      - name: Screen size
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: Set-DisplayResolution -Width 1920 -Height 1080 -Force
+
+      - name: Self-test of the window
+        run: ${{ matrix.screen }} npm run smoke
